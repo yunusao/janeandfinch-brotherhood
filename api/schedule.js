@@ -5,17 +5,17 @@ const KEY = "be-tournament-schedule";
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
-    const value = await redis.get(KEY);
-    res.status(200).json({ value: value || null });
+    const data = await redis.get(KEY);
+    res.status(200).json({ data: data || null });
     return;
   }
   if (req.method === "POST") {
-    const { value } = req.body || {};
-    if (typeof value !== "string") {
-      res.status(400).json({ error: "value must be a string" });
+    const { data } = req.body || {};
+    if (!data || typeof data !== "object") {
+      res.status(400).json({ error: "data must be an object" });
       return;
     }
-    await redis.set(KEY, value);
+    await redis.set(KEY, data);
     res.status(200).json({ ok: true });
     return;
   }
