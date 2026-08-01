@@ -88,11 +88,11 @@ export default function App() {
       try {
         const res = await fetch("/api/schedule");
         const json = await res.json();
-        if (json && json.value) setData(JSON.parse(json.value));
+        if (json && json.data) setData(json.data);
         else {
           const def = defaultData();
           setData(def);
-          await fetch("/api/schedule", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ value: JSON.stringify(def) }) });
+          await fetch("/api/schedule", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: def }) });
         }
       } catch (e) {
         setData(defaultData());
@@ -105,7 +105,7 @@ export default function App() {
   const persist = useCallback(async (next) => {
     setData(next);
     try {
-      const res = await fetch("/api/schedule", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ value: JSON.stringify(next) }) });
+      const res = await fetch("/api/schedule", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: next }) });
       setSaveError(!res.ok);
     } catch (e) {
       setSaveError(true);
