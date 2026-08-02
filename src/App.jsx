@@ -22,45 +22,43 @@ function mk(id, day, time, venue, court, opponent, ourTeam, round, gameNum, note
 function defaultData() {
   return {
     "9": [
-      mk("g9-1", "Fri", "8:00 PM", "Skillz Lab", "", "Norwood Stars", true, "Pool", "", "", []),
-      mk("g9-2", "Sat", "8:15 AM", "Skillz Lab", "", "London Venom Grey", true, "Pool", "", "", ["g9-1"]),
-      mk("g9-3", "Sat", "9:30 PM", "HoopDome", "Court 1", "Winner of Game 4", false, "Knockout", "G10", "If 1st in group", ["g9-2"]),
-      mk("g9-4", "Sat", "10:15 AM", "Skillz Lab", "Court 3", "3rd in Group F", false, "Knockout", "G2", "If 2nd in group", ["g9-2"]),
-      mk("g9-5", "Sat", "10:15 AM", "Skillz Lab", "Court 1", "3rd in Group C", false, "Knockout", "G1", "If 3rd in group", ["g9-2"]),
-      mk("g9-6", "Sat", "8:30 PM", "HoopDome", "Court 2", "1st in Group D", false, "Knockout", "G8", "", ["g9-4"]),
-      mk("g9-7", "Sat", "12:15 PM", "Skillz Lab", "Court 3", "1st in Group A", false, "Knockout", "G6", "", ["g9-5"]),
-      mk("g9-8", "Sun", "11:05 AM", "HoopDome", "Court 3", "Winner of Game 11", false, "Quarterfinal", "G16", "", ["g9-3"]),
-      mk("g9-9", "Sun", "10:05 AM", "HoopDome", "Court 4", "Winner of Game 9", false, "Quarterfinal", "G15", "", ["g9-6"]),
-      mk("g9-10", "Sun", "10:05 AM", "HoopDome", "Court 2", "Winner of Game 7", false, "Quarterfinal", "G14", "", ["g9-7"]),
-      mk("g9-11", "Sun", "3:05 PM", "HoopDome", "Court 3", "Winner of Game 17", false, "Semifinal", "G19", "", ["g9-8"]),
-      mk("g9-12", "Sun", "1:05 PM", "HoopDome", "Court 3", "Winner of G14 or G15", false, "Semifinal", "G18", "", ["g9-9", "g9-10"]),
-      mk("g9-13", "Sun", "5:35 PM", "HoopDome", "Court 2", "Championship", false, "Final", "", "", ["g9-11", "g9-12"]),
+      mk("g9-1", "Thu", "10:00 PM", "Skillz Lab", "Court 1", "Norwood Stars", true, "Pool", "", "", []),
+      mk("g9-2", "Fri", "10:00 PM", "Skillz Lab", "Court 3", "London Venom Grey", true, "Pool", "", "", ["g9-1"]),
+      mk("g9-3", "Sat", "8:30 PM", "HoopDome", "Court 4", "Winner of Game 3", false, "Knockout", "G9", "If 1st in group", ["g9-2"]),
+      mk("g9-4", "Sun", "10:05 AM", "HoopDome", "Court 1", "1st in Group F", false, "Knockout", "G12", "If 2nd in group", ["g9-2"]),
+      mk("g9-5", "Sat", "12:15 PM", "Skillz Lab", "Court 2", "4th in Group E", false, "Knockout", "G4", "If 3rd in group", ["g9-2"]),
+      mk("g9-6", "Sun", "9:05 AM", "HoopDome", "Court 3", "1st in Group C", false, "Knockout", "G11", "", ["g9-5"]),
+      mk("g9-7", "Sun", "11:05 AM", "HoopDome", "Court 3", "Winner of Game 10", false, "Quarterfinal", "G15", "", ["g9-3"]),
+      mk("g9-8", "Sun", "11:05 AM", "HoopDome", "Court 3", "Winner of Game 11 or 12", false, "Quarterfinal", "G16", "", ["g9-4", "g9-6"]),
+      mk("g9-9", "Sun", "3:05 PM", "HoopDome", "Court 1", "Winner of G15 or G16", false, "Semifinal", "G18", "", ["g9-7", "g9-8"]),
+      mk("g9-10", "Sun", "5:35 PM", "HoopDome", "Court 2", "Championship", false, "Final", "", "", ["g9-9"]),
     ],
     "10": [
-      mk("g10-1", "Fri", "6:00 PM", "HoopDome", "Court 4", "London Basketball Academy", true, "Pool", "", "", []),
-      mk("g10-2", "Sat", "12:15 PM", "Skillz Lab", "Court 1", "Union Elite - Green", true, "Pool", "", "", ["g10-1"]),
-      mk("g10-3", "Sat", "6:15 PM", "Skillz Lab", "Court 2", "2nd in Group A", false, "Knockout", "G8", "If 1st in group", ["g10-2"]),
-      mk("g10-4", "Sat", "4:30 PM", "HoopDome", "Court 2", "2nd in Group D", false, "Knockout", "G6", "If 2nd in group", ["g10-2"]),
-      mk("g10-5", "Sat", "2:15 PM", "Skillz Lab", "Court 2", "3rd in Group D", false, "Knockout", "G1", "If 3rd in group", ["g10-2"]),
-      mk("g10-6", "Sat", "2:15 PM", "Skillz Lab", "Court 3", "3rd in Group A", false, "Knockout", "G2", "If 4th in group", ["g10-2"]),
-      mk("g10-7", "Sat", "5:15 PM", "Skillz Lab", "Court 3", "1st in Group A", false, "Knockout", "G5", "", ["g10-5"]),
-      mk("g10-8", "Sat", "6:15 PM", "Skillz Lab", "Court 1", "1st in Group D", false, "Knockout", "G7", "", ["g10-6"]),
-      mk("g10-9", "Sat", "9:15 PM", "Skillz Lab", "Court 3", "Winner of Game 7 or 8", false, "Quarterfinal", "G14", "", ["g10-3", "g10-8"]),
-      mk("g10-10", "Sat", "9:15 PM", "Skillz Lab", "Court 2", "Winner of Game 5 or 6", false, "Quarterfinal", "G13", "", ["g10-4", "g10-7"]),
-      mk("g10-11", "Sun", "12:05 PM", "HoopDome", "Court 4", "Winner of G13 or G14", false, "Semifinal", "G17", "", ["g10-9", "g10-10"]),
-      mk("g10-12", "Sun", "6:50 PM", "HoopDome", "Court 2", "Winner of Game 18", false, "Final", "", "", ["g10-11"]),
+      mk("g10-1", "Thu", "8:00 PM", "Skillz Lab", "Court 2", "Simcoe United", true, "Pool", "", "", []),
+      mk("g10-2", "Sat", "11:15 AM", "Skillz Lab", "Court 2", "London Basketball Academy", true, "Pool", "", "", ["g10-1"]),
+      mk("g10-3", "Sat", "6:15 PM", "Skillz Lab", "Court 2", "Winner of Game 3", false, "Knockout", "G9", "If 1st in group", ["g10-2"]),
+      mk("g10-4", "Sat", "6:15 PM", "Skillz Lab", "Court 3", "1st in Group G", false, "Knockout", "G11", "If 2nd in group", ["g10-2"]),
+      mk("g10-5", "Sat", "4:15 PM", "Skillz Lab", "Court 2", "2nd in Group A", false, "Knockout", "G5", "If 3rd in group", ["g10-2"]),
+      mk("g10-6", "Sat", "9:15 PM", "Skillz Lab", "Court 2", "1st in Group C", false, "Knockout", "G12", "", ["g10-5"]),
+      mk("g10-7", "Sun", "11:05 AM", "HoopDome", "Court 4", "Winner of Game 8", false, "Quarterfinal", "G15", "", ["g10-3"]),
+      mk("g10-8", "Sun", "12:05 PM", "HoopDome", "Court 4", "Winner of Game 10", false, "Quarterfinal", "G16", "", ["g10-4"]),
+      mk("g10-9", "Sun", "2:05 PM", "HoopDome", "Court 4", "Winner of Game 13", false, "Quarterfinal", "G17", "", ["g10-6"]),
+      mk("g10-10", "Sun", "3:05 PM", "HoopDome", "Court 4", "Winner of Game 14", false, "Semifinal", "G18", "", ["g10-7"]),
+      mk("g10-11", "Sun", "4:20 PM", "HoopDome", "Court 4", "Winner of G16 or G17", false, "Semifinal", "G19", "", ["g10-8", "g10-9"]),
+      mk("g10-12", "Sun", "6:50 PM", "HoopDome", "Court 2", "Winner of G18 or G19", false, "Final", "", "", ["g10-10", "g10-11"]),
     ],
     "11": [
-      mk("g11-1", "Thu", "9:00 PM", "HoopDome", "Court 1", "Uplay", true, "Pool", "", "", []),
-      mk("g11-2", "Thu", "11:00 PM", "HoopDome", "Court 1", "Waterloo Wolverines Elite", true, "Pool", "", "", ["g11-1"]),
-      mk("g11-3", "Fri", "9:00 PM", "Skillz Lab", "Court 3", "Winner of Game 1", false, "Knockout", "G5", "If 1st in group", ["g11-2"]),
-      mk("g11-4", "Fri", "9:00 PM", "Skillz Lab", "Court 2", "1st in Group E", false, "Knockout", "G8", "If 2nd in group", ["g11-2"]),
-      mk("g11-5", "Fri", "10:00 PM", "Skillz Lab", "Court 3", "4th in Group E", false, "Knockout", "G2", "If 3rd in group", ["g11-2"]),
-      mk("g11-6", "Sat", "4:30 PM", "HoopDome", "Court 3", "1st in Group D", false, "Knockout", "G7", "", ["g11-5"]),
-      mk("g11-7", "Sat", "4:30 PM", "HoopDome", "Court 1", "Winner of Game 6", false, "Quarterfinal", "G13", "", ["g11-3"]),
-      mk("g11-8", "Sat", "7:30 PM", "HoopDome", "Court 3", "Winner of Game 7 or 8", false, "Quarterfinal", "G14", "", ["g11-4", "g11-6"]),
-      mk("g11-9", "Sat", "9:30 PM", "HoopDome", "Court 3", "Winner of G13 or G14", false, "Semifinal", "G17", "", ["g11-7", "g11-8"]),
-      mk("g11-10", "Sun", "5:35 PM", "HoopDome", "Court 1", "Winner of Game 18", false, "Final", "", "", ["g11-9"]),
+      mk("g11-1", "Thu", "6:00 PM", "HoopDome", "Court 4", "Uplay", true, "Pool", "", "", []),
+      mk("g11-2", "Fri", "6:00 PM", "HoopDome", "Court 4", "Out the Mud Basketball", true, "Pool", "", "", ["g11-1"]),
+      mk("g11-3", "Sat", "4:30 PM", "HoopDome", "Court 3", "Winner of Game 1", false, "Knockout", "G6", "If 1st in group", ["g11-2"]),
+      mk("g11-4", "Sat", "4:30 PM", "HoopDome", "Court 2", "2nd in Group A or 4th in Group A", false, "Knockout", "G3", "If 2nd or 4th in group", ["g11-2"]),
+      mk("g11-5", "Sat", "3:15 PM", "Skillz Lab", "Court 1", "4th in Group E", false, "Knockout", "G2", "If 3rd in group", ["g11-2"]),
+      mk("g11-6", "Sat", "7:30 PM", "HoopDome", "Court 2", "1st in Group E", false, "Knockout", "G9", "", ["g11-4"]),
+      mk("g11-7", "Sat", "5:15 PM", "Skillz Lab", "Court 2", "1st in Group D", false, "Knockout", "G8", "", ["g11-5"]),
+      mk("g11-8", "Sat", "7:30 PM", "HoopDome", "Court 4", "Winner of Game 7", false, "Quarterfinal", "G14", "", ["g11-3"]),
+      mk("g11-9", "Sat", "9:30 PM", "HoopDome", "Court 3", "Winner of G8 or G9", false, "Quarterfinal", "G15", "", ["g11-6", "g11-7"]),
+      mk("g11-10", "Sun", "2:05 PM", "HoopDome", "Court 2", "Winner of G14 or G15", false, "Semifinal", "G18", "", ["g11-8", "g11-9"]),
+      mk("g11-11", "Sun", "6:05 PM", "HoopDome", "Court 1", "Winner of Game 19", false, "Final", "", "", ["g11-10"]),
     ],
   };
 }
@@ -111,6 +109,11 @@ export default function App() {
       setSaveError(true);
     }
   }, []);
+
+  const resetAllToDefaults = () => {
+    if (!window.confirm("Reset ALL grades to the latest built-in schedule? Any live edits (scores, results, manual changes) will be lost.")) return;
+    persist(defaultData());
+  };
 
   const unlock = () => {
     if (pin === COACH_PIN) { setCoach(true); setShowPin(false); setPin(""); setPinError(false); }
@@ -207,6 +210,11 @@ export default function App() {
           <button onClick={() => (coach ? setCoach(false) : setShowPin(true))} style={S.coachBtn}>
             {coach ? "Exit coach mode" : "Coach mode"}
           </button>
+          {coach && (
+            <button onClick={resetAllToDefaults} style={S.resetBtn}>
+              Reset all to latest schedule
+            </button>
+          )}
         </div>
 
         {showPin && (
@@ -571,7 +579,8 @@ const S = {
   pillUpcoming: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, border: "1px solid rgba(245,247,244,0.2)", color: "#93A196" },
   pillLive: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, background: "#22C55E", color: "#062B12", animation: "bePulse 1.6s ease-in-out infinite" },
   pillFinal: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, background: "rgba(22,163,74,0.18)", color: "#16A34A" },
-  footer: { padding: "12px 20px 4px", display: "flex", justifyContent: "center" },
+  footer: { padding: "12px 20px 4px", display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" },
+  resetBtn: { fontSize: 12, fontWeight: 600, color: "#93A196", background: "transparent", border: "1px solid rgba(245,247,244,0.1)", borderRadius: 20, padding: "6px 14px", cursor: "pointer" },
   coachBtn: { fontSize: 12, fontWeight: 600, color: "#6E7A70", background: "transparent", border: "1px solid rgba(245,247,244,0.1)", borderRadius: 20, padding: "6px 14px", cursor: "pointer" },
   modalOverlay: { minHeight: 300, position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, zIndex: 10 },
   modal: { background: "#17181A", border: "1px solid rgba(245,247,244,0.15)", borderRadius: 12, padding: 20, width: "100%", maxWidth: 280 },
