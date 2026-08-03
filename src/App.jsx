@@ -15,7 +15,7 @@ function mk(id, day, time, venue, court, opponent, ourTeam, round, gameNum, note
   return {
     id, day, time, venue, court: court || "", opponent, ourTeam: !!ourTeam, round,
     gameNum: gameNum || "", note: note || "", parents: parents || [], resolvedChildId: null,
-    status: "upcoming", usScore: null, oppScore: null,
+    homeAway: "", status: "upcoming", usScore: null, oppScore: null,
   };
 }
 
@@ -35,17 +35,15 @@ function defaultData() {
     ],
     "10": [
       mk("g10-1", "Thu", "8:00 PM", "Skillz Lab", "Court 2", "Simcoe United", true, "Pool", "", "", []),
-      mk("g10-2", "Sat", "11:15 AM", "Skillz Lab", "Court 2", "London Basketball Academy", true, "Pool", "", "", ["g10-1"]),
-      mk("g10-3", "Sat", "6:15 PM", "Skillz Lab", "Court 2", "Winner of Game 3", false, "Knockout", "G9", "If 1st in group", ["g10-2"]),
-      mk("g10-4", "Sat", "6:15 PM", "Skillz Lab", "Court 3", "1st in Group G", false, "Knockout", "G11", "If 2nd in group", ["g10-2"]),
-      mk("g10-5", "Sat", "4:15 PM", "Skillz Lab", "Court 2", "2nd in Group A", false, "Knockout", "G5", "If 3rd in group", ["g10-2"]),
-      mk("g10-6", "Sat", "9:15 PM", "Skillz Lab", "Court 2", "1st in Group C", false, "Knockout", "G12", "", ["g10-5"]),
-      mk("g10-7", "Sun", "11:05 AM", "HoopDome", "Court 4", "Winner of Game 8", false, "Quarterfinal", "G15", "", ["g10-3"]),
-      mk("g10-8", "Sun", "12:05 PM", "HoopDome", "Court 4", "Winner of Game 10", false, "Quarterfinal", "G16", "", ["g10-4"]),
-      mk("g10-9", "Sun", "2:05 PM", "HoopDome", "Court 4", "Winner of Game 13", false, "Quarterfinal", "G17", "", ["g10-6"]),
-      mk("g10-10", "Sun", "3:05 PM", "HoopDome", "Court 4", "Winner of Game 14", false, "Semifinal", "G18", "", ["g10-7"]),
-      mk("g10-11", "Sun", "4:20 PM", "HoopDome", "Court 4", "Winner of G16 or G17", false, "Semifinal", "G19", "", ["g10-8", "g10-9"]),
-      mk("g10-12", "Sun", "6:50 PM", "HoopDome", "Court 2", "Winner of G18 or G19", false, "Final", "", "", ["g10-10", "g10-11"]),
+      mk("g10-2", "Fri", "7:00 PM", "Skillz Lab", "Court 2", "London Basketball Academy", true, "Pool", "", "", ["g10-1"]),
+      mk("g10-3", "Sat", "5:15 PM", "Skillz Lab", "Court 1", "Winner of Game 2", false, "Knockout", "G7", "If 1st in group", ["g10-2"]),
+      mk("g10-4", "Sat", "4:15 PM", "Skillz Lab", "Court 3", "2nd in Group E", false, "Knockout", "G6", "If 2nd in group", ["g10-2"]),
+      mk("g10-5", "Sat", "12:15 PM", "Skillz Lab", "Court 1", "3rd in Group E", false, "Knockout", "G1", "If 3rd in group", ["g10-2"]),
+      mk("g10-6", "Sat", "4:15 PM", "Skillz Lab", "Court 2", "1st in Group A", false, "Knockout", "G5", "", ["g10-5"]),
+      mk("g10-7", "Sat", "9:15 PM", "Skillz Lab", "Court 2", "Winner of Game 8", false, "Quarterfinal", "G14", "", ["g10-3"]),
+      mk("g10-8", "Sat", "8:15 PM", "Skillz Lab", "Court 2", "Winner of G5 or G6", false, "Quarterfinal", "G13", "", ["g10-4", "g10-6"]),
+      mk("g10-9", "Sun", "12:05 PM", "HoopDome", "Court 4", "Winner of G14 or G13", false, "Semifinal", "G17", "", ["g10-7", "g10-8"]),
+      mk("g10-10", "Sun", "5:35 PM", "HoopDome", "Court 3", "Winner of Game 18", false, "Final", "G19", "", ["g10-9"]),
     ],
     "11": [
       mk("g11-1", "Thu", "6:00 PM", "HoopDome", "Court 4", "Uplay", true, "Pool", "", "", []),
@@ -66,6 +64,7 @@ function defaultData() {
 const emptyForm = {
   day: "Fri", time: "", venue: "Skillz Lab", court: "", opponent: "", ourTeam: false,
   round: "Pool", gameNum: "", note: "", status: "upcoming", usScore: "", oppScore: "", parents: "", resolvedChildId: "",
+  homeAway: "",
 };
 
 export default function App() {
@@ -127,7 +126,7 @@ export default function App() {
       day: g.day, time: g.time, venue: g.venue, court: g.court, opponent: g.opponent,
       ourTeam: g.ourTeam, round: g.round, gameNum: g.gameNum, note: g.note, status: g.status,
       usScore: g.usScore === null ? "" : String(g.usScore), oppScore: g.oppScore === null ? "" : String(g.oppScore),
-      parents: (g.parents || []).join(", "), resolvedChildId: g.resolvedChildId || "",
+      parents: (g.parents || []).join(", "), resolvedChildId: g.resolvedChildId || "", homeAway: g.homeAway || "",
     });
   };
   const startAdd = () => { setAdding(true); setEditingId(null); setForm(emptyForm); };
@@ -142,6 +141,7 @@ export default function App() {
       oppScore: form.oppScore === "" ? null : Number(form.oppScore),
       parents: form.parents.split(",").map((s) => s.trim()).filter(Boolean),
       resolvedChildId: form.resolvedChildId || null,
+      homeAway: form.homeAway || "",
     };
     const list = data[grade].slice();
     if (adding) list.push({ id: grade + "-" + Date.now(), ...built });
@@ -433,6 +433,7 @@ function GameCard({ g, coach, onEdit, onSelect, dim, onPath, hasChildren, collap
       }}>
       <div style={S.gnTopRow}>
         <span style={S.gnEyebrow}>{g.round}{g.gameNum ? ` · ${g.gameNum}` : ""}</span>
+        {g.homeAway && <span style={g.homeAway === "home" ? S.pillHome : S.pillAway}>{g.homeAway === "home" ? "Home" : "Away"}</span>}
         <StatusPill status={g.status} />
       </div>
       {g.note && <div style={S.branchTag}>{g.note}</div>}
@@ -517,6 +518,13 @@ function EditForm({ form, setForm, isNew, games, editingGame, onSave, onCancel, 
         <label style={S.label}>Game #
           <input value={form.gameNum} onChange={set("gameNum")} placeholder="G10" style={S.input} />
         </label>
+        <label style={S.label}>Home or Away?
+          <select value={form.homeAway} onChange={set("homeAway")} style={S.input}>
+            <option value="">Not set</option>
+            <option value="home">Home</option>
+            <option value="away">Away</option>
+          </select>
+        </label>
         <label style={S.labelCheck}>
           <input type="checkbox" checked={form.ourTeam} onChange={(e) => setForm({ ...form, ourTeam: e.target.checked })} />
           Our game
@@ -576,6 +584,8 @@ const S = {
   gnScore: { fontFamily: "'JetBrains Mono', monospace", fontSize: 15, fontWeight: 600, color: "#16A34A" },
   gnMeta: { fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, color: "#93A196", marginTop: 2 },
   gnEditBtn: { marginTop: 6, fontSize: 10, fontWeight: 600, color: "#22C55E", background: "transparent", border: "1px solid rgba(34,197,94,0.4)", borderRadius: 6, padding: "2px 8px", cursor: "pointer" },
+  pillHome: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, background: "rgba(34,197,94,0.15)", color: "#22C55E" },
+  pillAway: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, border: "1px solid rgba(245,247,244,0.25)", color: "#F5F7F4" },
   pillUpcoming: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, border: "1px solid rgba(245,247,244,0.2)", color: "#93A196" },
   pillLive: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, background: "#22C55E", color: "#062B12", animation: "bePulse 1.6s ease-in-out infinite" },
   pillFinal: { fontSize: 9, fontWeight: 700, textTransform: "uppercase", padding: "2px 6px", borderRadius: 8, background: "rgba(22,163,74,0.18)", color: "#16A34A" },
