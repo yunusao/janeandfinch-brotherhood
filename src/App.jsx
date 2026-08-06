@@ -442,7 +442,16 @@ function GameCard({ g, coach, onEdit, onSelect, dim, onPath, hasChildren, collap
         {g.ourTeam ? (<><span style={S.usLabel}>Brotherhood Elite</span> vs {g.opponent}</>) : g.opponent}
       </div>
       {g.status === "final" && (g.usScore !== null || g.oppScore !== null) && (
-        <div style={S.gnScore}>{g.usScore ?? "–"} : {g.oppScore ?? "–"}</div>
+        <div style={S.gnScoreRow}>
+          <span style={{
+            ...S.gnScore,
+            color: !g.ourTeam || g.usScore === g.oppScore ? "#F5F7F4"
+              : g.usScore > g.oppScore ? "#22C55E" : "#E24B4A",
+          }}>{g.usScore ?? "–"} : {g.oppScore ?? "–"}</span>
+          {g.ourTeam && g.usScore !== null && g.oppScore !== null && g.usScore !== g.oppScore && (
+            <span style={g.usScore > g.oppScore ? S.pillWin : S.pillLoss}>{g.usScore > g.oppScore ? "WIN" : "LOSS"}</span>
+          )}
+        </div>
       )}
       <div style={S.gnMeta}>{g.day} {g.time} · {g.venue}{g.court ? ` ${g.court}` : ""}</div>
       <div style={S.gnFooterRow}>
@@ -581,6 +590,9 @@ const S = {
   resolvedTag: { fontSize: 10, fontWeight: 600, color: "#16A34A", marginTop: 4 },
   gnMatchup: { color: "#F2EFE9", fontSize: 13, fontWeight: 500, margin: "4px 0 2px" },
   usLabel: { color: "#F5F7F4", fontWeight: 700 },
+  gnScoreRow: { display: "flex", alignItems: "center", gap: 8, margin: "2px 0 2px" },
+  pillWin: { fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", padding: "2px 7px", borderRadius: 8, background: "rgba(34,197,94,0.18)", color: "#22C55E" },
+  pillLoss: { fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", padding: "2px 7px", borderRadius: 8, background: "rgba(226,75,74,0.18)", color: "#E24B4A" },
   gnScore: { fontFamily: "'JetBrains Mono', monospace", fontSize: 15, fontWeight: 600, color: "#16A34A" },
   gnMeta: { fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, color: "#93A196", marginTop: 2 },
   gnEditBtn: { marginTop: 6, fontSize: 10, fontWeight: 600, color: "#22C55E", background: "transparent", border: "1px solid rgba(34,197,94,0.4)", borderRadius: 6, padding: "2px 8px", cursor: "pointer" },
